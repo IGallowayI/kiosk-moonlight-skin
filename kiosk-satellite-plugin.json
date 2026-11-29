@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "moonlight-voice-skin",
+  "name": "Moonlight",
+  "version": "0.1.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.10.30",
+  "entryClass": "skin.moonlight.MoonlightPlugin",
+  "description": "A warm, friendly voice skin. On one side a moon with a face: she blinks at rest, opens her eyes wide while she listens, glances away with stars in orbit while she thinks, and talks with the answer's own loudness while rings of light ripple out from her. On the other, the conversation: what was said, the answer as it arrives and what was done. Her glow can take the colour of whoever is speaking, from a Home Assistant sensor you choose.",
+  "author": "IGallowayI",
+  "license": "Apache-2.0",
+  "capabilities": [
+    "overlay",
+    "host.read",
+    "voice.skin",
+    "voice.text"
+  ],
+  "icon": "icon.png",
+  "voiceSkinThumbnail": "voice-skin.png",
+  "settings": [
+    {
+      "key": "showSpeaker",
+      "type": "boolean",
+      "title": "Show who is speaking",
+      "default": true,
+      "group": "Who is speaking",
+      "description": "Shows the speaker's name under the moon once the request has been heard."
+    },
+    {
+      "key": "speakerEntity",
+      "type": "entity",
+      "title": "Speaker sensor",
+      "default": "",
+      "group": "Who is speaking",
+      "description": "A Home Assistant sensor whose state is the recognised speaker's name, such as this kiosk's Speaker sensor. Leave empty to treat everyone as a guest."
+    },
+    {
+      "key": "guestLabel",
+      "type": "string",
+      "title": "Name for an unrecognised speaker",
+      "default": "Guest",
+      "group": "Who is speaking",
+      "description": "Shown when the sensor names nobody."
+    },
+    {
+      "key": "roseGlowFor",
+      "type": "string",
+      "title": "Rose glow for",
+      "default": "",
+      "group": "Who is speaking",
+      "description": "A speaker's name. The moon glows rose for this person, moonlight gold for anyone else she recognises and silver for a guest. Leave empty for gold only."
+    },
+    {
+      "key": "showTools",
+      "type": "boolean",
+      "title": "Show what was done",
+      "default": true,
+      "group": "Conversation",
+      "description": "Lists the actions the assistant took under its answer. Needs Show tool use to be on in Voice Satellite."
+    },
+    {
+      "key": "solidBackdrop",
+      "type": "boolean",
+      "title": "Solid backdrop",
+      "default": true,
+      "group": "Appearance",
+      "description": "Keeps the full screen backdrop nearly opaque so the screensaver or dashboard does not show through. Turn off to follow Voice Satellite's Background setting exactly."
+    },
+    {
+      "key": "season",
+      "type": "select",
+      "title": "Seasonal touches",
+      "options": [
+        "Auto",
+        "Off",
+        "Christmas"
+      ],
+      "default": "Auto",
+      "group": "Appearance",
+      "description": "Auto adds a Christmas look from 25 November to 1 January: gentle snowfall and a Santa hat. Christmas shows it all year. Off never does."
+    }
+  ],
+  "commands": []
+}
