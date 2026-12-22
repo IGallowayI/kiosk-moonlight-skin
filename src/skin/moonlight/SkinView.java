@@ -271,7 +271,7 @@ final class SkinView extends FrameLayout {
         }
         did.setText(lines.toString());
         did.setVisibility(lines.length() == 0 ? GONE : VISIBLE);
-        boolean known = c.showSpeaker && heard;
+        boolean known = c.showSpeaker && c.nameAllowed && !c.matching && heard;
         who.setText(known ? (c.speaker.isEmpty() ? c.guestLabel : c.speaker) : "");
         who.setVisibility(known ? VISIBLE : INVISIBLE);
         if (accent != before) who.setTextColor(accent);

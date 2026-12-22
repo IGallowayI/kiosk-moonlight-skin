@@ -22,9 +22,10 @@ The name is a nod to Luna, the wake word of the assistant it was drawn for. It w
 
 ## Who is speaking
 
-The skin can show the speaker's name under the moon and colour her glow for them. Choose a Home Assistant
-sensor whose state is the recognised speaker's name, for example the kiosk's own Speaker sensor from Voice
-Match. Recognised speakers get moonlight gold, one person of your choice gets a rose glow, and anyone
+The skin can show the speaker's name under the moon and colour her glow for them. The name comes straight
+from Voice Match on the kiosk, so there is no sensor to choose and nothing to set per kiosk. It needs Ground
+Control with Voice Match and **Show who is talking** on, and Kiosk Satellite 2026.12.20 or later.
+Recognised speakers get moonlight gold, one person of your choice gets a rose glow, and anyone
 unrecognised is shown as a guest in silver. She gives each person she recognises a quick smile.
 
 ## Seasonal touches
@@ -40,8 +41,8 @@ the assistant that should use it.
 
 ## What it can access
 
-The plugin declares `overlay`, `host.read`, `voice.skin` and `voice.text`. It reads the voice turn's state,
-level and text from Kiosk Satellite and, if you choose one, the state of a single Home Assistant sensor. It
+The plugin declares `overlay`, `host.read`, `voice.skin`, `voice.text` and `voice.match`. It reads the voice turn's state,
+level and text from Kiosk Satellite, and the name of whoever Voice Match recognised. It
 changes nothing in Home Assistant, makes no network connections of its own and stores nothing.
 
 Kiosk Satellite plugins are not sandboxed, so read the source before you trust any plugin, this one included.
